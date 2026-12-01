@@ -148,6 +148,13 @@ class AppControllerSecurityTest {
     }
 
     @Test
+    void registrationPageDoesNotMentionAFreeWeekWhileBillingIsOff() throws Exception {
+        mockMvc.perform(get("/register"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("free week"))));
+    }
+
+    @Test
     void registrationConfirmsThatAnEmailWasSent() throws Exception {
         mockMvc.perform(post("/register").with(csrf())
                         .param("email", "new@example.com")

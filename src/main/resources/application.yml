@@ -127,11 +127,11 @@ app:
     max-feeds-per-user: ${MAX_FEEDS_PER_USER:50}
     max-sends-per-day: ${MAX_SENDS_PER_DAY:50}
   billing:
-    # Off unless an operator deliberately turns it on. Off, nothing is charged, no
-    # prices or cancellation page exist, and every account keeps the full
-    # app.limits.* allowances — which is what a self-hosted copy needs, since it is
-    # not the one collecting the money.
-    enabled: ${BILLING_ENABLED:false}
+    # Payments are paused until launch. The BILLING_ENABLED variable is deliberately
+    # ignored. To bring billing back, restore `${BILLING_ENABLED:false}`.
+    # Off, nothing is charged, no prices or cancellation page exist, and every
+    # account keeps the full app.limits.* allowances.
+    enabled: false
     # stripe or paddle. Decides which signature scheme the webhook expects.
     provider: ${BILLING_PROVIDER:}
     # Webhook signing secret (Stripe whsec_…, Paddle pdl_ntfset_…). The callback is

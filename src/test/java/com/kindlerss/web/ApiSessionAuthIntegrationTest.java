@@ -884,20 +884,19 @@ class ApiSessionAuthIntegrationTest {
     // --- trial fields ---
 
     @Test
-    void theAccountSaysWhetherTheReaderIsOnATrialAndWhenItEnds() throws Exception {
+    void withBillingOffATrialRowShowsNoTrialInTheAccount() throws Exception {
         Instant ends = Instant.now().plus(5, ChronoUnit.DAYS);
         subscriptions.save(new Subscription(userA, Plan.SUPPORTER, SubscriptionStatus.TRIALING,
                 BillingInterval.MONTHLY, null, null, null, ends, false, null));
-        String expected = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH)
-                .format(ends.atZone(ZoneId.of("Europe/Berlin")));
 
+        // Payments are paused: even a stored trial row shows no trial state.
         mockMvc.perform(get("/api/v1/account").session(signIn(emailA)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.entitlement.onTrial").value(true))
-                .andExpect(jsonPath("$.entitlement.trialEndsOn").value(expected))
-                .andExpect(jsonPath("$.entitlement.trialEndsAt").isNotEmpty());
+                .andExpect(jsonPath("$.entitlement.onTrial").value(false))
+                .andExpect(jsonPath("$.entitlement.trialEndsOn").doesNotExist())
+                .andExpect(jsonPath("$.entitlement.trialEndsAt").doesNotExist())
+                .andExpect(jsonPath("$.trialEndedPrompt").value(false));
 
-        // Not on a trial: the flag is false and there is no date.
         mockMvc.perform(get("/api/v1/account").session(signIn(emailB)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.entitlement.onTrial").value(false))

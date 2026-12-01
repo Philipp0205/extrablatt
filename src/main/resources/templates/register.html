@@ -23,7 +23,7 @@
     <input id="password" name="password" type="password" autocomplete="new-password"
            minlength="8" required/>
     <p class="meta">8 to 72 characters (accented letters count as two, emoji as four). You will confirm your e-mail before sending to Kindle.
-      New accounts include a free week of the full plan.</p>
+      <th:block th:if="${billingEnabled}">New accounts include a free week of the full plan.</th:block></p>
 
     <div class="row space-top">
       <button class="btn primary" type="submit">Create account</button>
