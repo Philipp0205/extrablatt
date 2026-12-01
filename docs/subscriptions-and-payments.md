@@ -1,5 +1,10 @@
 # Subscriptions and payments — €2.99 a month billed yearly, or €3.99 a month
 
+> **Payments are paused.** `app.billing.enabled` is hardcoded to `false` in
+> `application.yml` until launch, so the `BILLING_ENABLED` variable is ignored.
+> Every account gets the full Supporter plan with no trial. The code below stays
+> in place; to bring billing back, restore `${BILLING_ENABLED:false}`.
+
 Extrablatt now has a **free week** of the full plan, then a paid **Supporter**
 plan: €2.99 a month billed yearly (€35.88 paid once for 12 months), or €3.99 a
 month. Reading in the browser stays free after the week; sending to Kindle does

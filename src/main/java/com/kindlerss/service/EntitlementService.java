@@ -63,7 +63,8 @@ public class EntitlementService {
                 .map(com.kindlerss.domain.UserSendLimit::maxSendsPerDay)
                 .orElse(null);
         boolean access = hasPaidAccess(subscription, Instant.now());
-        Instant trialEndsAt = subscription.trialing() && access
+        boolean billingOn = billing.enabled();
+        Instant trialEndsAt = billingOn && subscription.trialing() && access
                 ? subscription.currentPeriodEnd()
                 : null;
         return new Entitlement(plan,
@@ -72,7 +73,7 @@ public class EntitlementService {
                 planFeeds,
                 paid,
                 trialEndsAt,
-                endedComplimentaryTrial(subscription, paid));
+                billingOn && endedComplimentaryTrial(subscription, paid));
     }
 
     /**

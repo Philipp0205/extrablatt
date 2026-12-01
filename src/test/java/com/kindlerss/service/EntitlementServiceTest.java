@@ -56,6 +56,33 @@ class EntitlementServiceTest {
     }
 
     @Test
+    void withBillingOffATrialingRowShowsNoTrial() {
+        when(subscriptions.findByUserId(UID)).thenReturn(Optional.of(
+                new Subscription(UID, Plan.SUPPORTER, SubscriptionStatus.TRIALING, null, null,
+                        null, null, Instant.now().plus(3, ChronoUnit.DAYS), true, null)));
+
+        Entitlement entitlement = service(false).forUser(UID);
+
+        assertEquals(Plan.SUPPORTER, entitlement.plan());
+        assertEquals(null, entitlement.trialEndsAt());
+        assertFalse(entitlement.onTrial());
+        assertFalse(entitlement.trialExpired());
+    }
+
+    @Test
+    void withBillingOffAnExpiredTrialStillGetsFullPlan() {
+        when(subscriptions.findByUserId(UID)).thenReturn(Optional.of(
+                new Subscription(UID, Plan.FREE, SubscriptionStatus.EXPIRED, null, null,
+                        null, null, Instant.now().minus(1, ChronoUnit.DAYS), true, null)));
+
+        Entitlement entitlement = service(false).forUser(UID);
+
+        assertEquals(Plan.SUPPORTER, entitlement.plan());
+        assertFalse(entitlement.trialExpired());
+        assertFalse(entitlement.hasMonthlyCap());
+    }
+
+    @Test
     void anAccountThatNeverOrderedHasNoKindleSendsAfterTheTrialModel() {
         when(subscriptions.findByUserId(UID)).thenReturn(Optional.of(
                 new Subscription(UID, Plan.FREE, SubscriptionStatus.FREE, null, null,
