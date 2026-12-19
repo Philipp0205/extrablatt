@@ -32,7 +32,7 @@
         <git.revision>unknown</git.revision>
         <!-- Pin explicit jsoup: Readability4J 1.0.8 otherwise pulls the obsolete 1.11.2. -->
         <jsoup.version>1.22.2</jsoup.version>
-        <rome.version>2.1.0</rome.version>
+        <rome.version>2.1.2</rome.version>
         <readability4j.version>1.0.8</readability4j.version>
         <epub4j.version>4.2.3</epub4j.version>
     </properties>
